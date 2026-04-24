@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral prep — Personalised Medicine · Bachelor of Engineering</title>
+  <meta name="description" content="Quiz d'entraînement pour l'oral d'anglais du Bachelor of Engineering CentraleSupélec / Université Paris-Saclay. Thème : Personalised Medicine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-strip"></div>
+    <div class="hdr-inner">
+      <div class="hdr-brand">
+        <span class="brand-cs">CentraleSupélec</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-ups">université <strong>PARIS-SACLAY</strong></span>
+      </div>
+      <div class="hdr-meta">Bachelor of Engineering · Oral prep · Jules</div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ================ HOME ================ -->
+    <section class="view" id="view-home">
+      <div class="hero">
+        <span class="eyebrow">Pre-interview dossier — Option 1</span>
+        <h1>Personalised Medicine<br /><em>Precision without inequality?</em></h1>
+        <p class="lede">
+          Quatre modes d'entraînement pour l'oral. Pas besoin d'internet une fois chargé.
+          Tout est sauvegardé localement, personne ne voit tes scores.
+        </p>
+      </div>
+
+      <div class="modes">
+        <button class="mode-card" data-mode="quiz">
+          <div class="mode-num">1</div>
+          <h2>QCM rapide</h2>
+          <p>30 questions sur les faits, chiffres et sources. Une bonne réponse = un chiffre à retenir pour le jury.</p>
+          <span class="mode-meta"><span class="pill" id="pill-quiz-count">—</span> questions</span>
+        </button>
+
+        <button class="mode-card" data-mode="flash">
+          <div class="mode-num">2</div>
+          <h2>Flashcards</h2>
+          <p>Les phrases-choc en anglais à placer pendant l'oral, plus le vocabulaire indispensable.</p>
+          <span class="mode-meta"><span class="pill" id="pill-flash-count">—</span> cartes</span>
+        </button>
+
+        <button class="mode-card" data-mode="jury">
+          <div class="mode-num">3</div>
+          <h2>Simulation jury</h2>
+          <p>Une question probable du jury, un chrono de 90 s, puis la réponse modèle. Répondre à voix haute.</p>
+          <span class="mode-meta"><span class="pill" id="pill-jury-count">—</span> questions</span>
+        </button>
+
+        <button class="mode-card" data-mode="rehearse">
+          <div class="mode-num">4</div>
+          <h2>Récite la présentation</h2>
+          <p>Les 7 slides défilent avec chrono cumulatif. Vérifie que tu tiens en 10 minutes.</p>
+          <span class="mode-meta"><span class="pill">7</span> slides · <span class="pill">~10 min</span></span>
+        </button>
+      </div>
+
+      <div class="progress-block" id="home-progress">
+        <!-- populated by JS -->
+      </div>
+
+      <footer class="foot">
+        <div>Sources : NHS England · NICE · Genomics England · FDA · WIPO · EMA · ICER · WHO · PFMG 2025 · All of Us.</div>
+        <div>Build offline-first · données en local.
+          <button class="link-btn" id="btn-reset">Réinitialiser ma progression</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ================ QUIZ ================ -->
+    <section class="view hidden" id="view-quiz">
+      <nav class="sub-nav">
+        <button class="link-btn" data-nav="home">← Retour à l'accueil</button>
+        <div class="sub-nav-progress">
+          <span id="quiz-counter">Q 1/30</span>
+          <span id="quiz-score">Score : 0</span>
+        </div>
+      </nav>
+
+      <div class="quiz-card" id="quiz-card">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================ FLASHCARDS ================ -->
+    <section class="view hidden" id="view-flash">
+      <nav class="sub-nav">
+        <button class="link-btn" data-nav="home">← Retour à l'accueil</button>
+        <div class="sub-nav-progress">
+          <span id="flash-counter">Carte 1/20</span>
+          <span id="flash-mastered">Maîtrisées : 0</span>
+        </div>
+      </nav>
+
+      <div class="flash-wrap">
+        <div class="flash-card" id="flash-card">
+          <!-- populated by JS -->
+        </div>
+        <div class="flash-actions" id="flash-actions">
+          <button class="btn btn-ghost" id="flash-flip">Afficher la réponse</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================ JURY ================ -->
+    <section class="view hidden" id="view-jury">
+      <nav class="sub-nav">
+        <button class="link-btn" data-nav="home">← Retour à l'accueil</button>
+        <div class="sub-nav-progress">
+          <span id="jury-counter">Question aléatoire</span>
+        </div>
+      </nav>
+
+      <div class="jury-card" id="jury-card">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================ REHEARSE ================ -->
+    <section class="view hidden" id="view-rehearse">
+      <nav class="sub-nav">
+        <button class="link-btn" data-nav="home">← Retour à l'accueil</button>
+        <div class="sub-nav-progress">
+          <span id="rehearse-slide-counter">Slide 1/7</span>
+          <span id="rehearse-timer">00:00</span>
+          <span id="rehearse-target">Cible : 10:00</span>
+        </div>
+      </nav>
+
+      <div class="rehearse-card" id="rehearse-card">
+        <!-- populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,808 @@
+/* ==========================================================================
+   questions.js
+   Banque de questions pour l'oral "Personalised Medicine"
+   Bachelor of Engineering · CentraleSupélec / Université Paris-Saclay · 2026
+
+   Sources :
+   - CS_Bachelors_Recruitment_Interview-2.pdf (énoncé jury)
+   - dossier-prep-oral.md (note de préparation GPT-5.5)
+   - oral-avec-pres.md (script + structure 7 slides GPT-5.5)
+   ========================================================================== */
+
+/* ---------- 1. QCM ---------- */
+
+window.QUIZ_QUESTIONS = [
+  {
+    category: "Dossier jury",
+    prompt: "Quel est le vrai but de l'oral selon le dossier d'énoncé CentraleSupélec / Paris-Saclay ?",
+    options: [
+      "Tester les connaissances techniques en biologie moléculaire.",
+      "Produire une « bonne réponse » définitive à chaque question.",
+      "Montrer comment tu engages avec les idées : curiosité, honnêteté intellectuelle, clarté.",
+      "Accumuler un maximum de faits et de chiffres à réciter.",
+    ],
+    answer: 2,
+    explain: "Le dossier précise explicitement : ce n'est ni un test de connaissance technique préalable, ni un exercice de production de réponses « correctes ». Les examinateurs évaluent curiosité, honnêteté intellectuelle, clarté, structure et capacité à dialoguer.",
+    source: "Pre-Interview Reflective Dossier, p. 1",
+  },
+  {
+    category: "Sujet",
+    prompt: "Quelle est LA thèse centrale à défendre pendant l'oral ?",
+    options: [
+      "La médecine personnalisée est toujours une bonne chose ; il faut la généraliser.",
+      "La médecine personnalisée est trop chère ; il faut l'interdire dans le public.",
+      "La médecine personnalisée est une avancée scientifique, soutenable seulement si elle est pensée comme une infrastructure publique, pas un service premium.",
+      "La médecine personnalisée est un sujet trop complexe pour avoir une position nuancée.",
+    ],
+    answer: 2,
+    explain: "Position : « Personalised medicine is a scientific breakthrough, but it only becomes socially acceptable if it is designed as a public, equitable and economically disciplined system. » Ni rejet, ni enthousiasme naïf.",
+    source: "oral-avec-pres.md §1",
+  },
+  {
+    category: "Définition",
+    prompt: "En pratique, « médecine personnalisée » veut dire le plus souvent :",
+    options: [
+      "Un médicament totalement unique fabriqué pour chaque individu.",
+      "Une médecine stratifiée : identifier des sous-groupes de patients plus pertinents biologiquement.",
+      "Une médecine plus chère mais meilleure.",
+      "Une médecine exclusivement réservée aux pays riches.",
+    ],
+    answer: 1,
+    explain: "« Not one unique treatment per person. More often: stratifying patients into better-defined groups. » Erreur classique à éviter : croire que c'est un traitement sur-mesure par personne.",
+    source: "oral-avec-pres.md slide 2",
+  },
+  {
+    category: "Chiffre clé",
+    prompt: "Combien coûtait (environ) le séquençage d'un génome humain en 2001, et combien en 2023 ?",
+    options: [
+      "10 millions $ en 2001 → 50 $ en 2023",
+      "100 millions $ en 2001 → un peu plus de 500 $ en 2023",
+      "1 milliard $ en 2001 → 10 000 $ en 2023",
+      "1 million $ en 2001 → 1 000 $ en 2023",
+    ],
+    answer: 1,
+    explain: "Selon WIPO / Global Innovation Index 2025 : passage d'environ 100 millions $ (2001) à un peu plus de 500 $ (2023). Mais attention : ce prix ne couvre ni l'équipement, ni la maintenance, ni l'interprétation clinique.",
+    source: "WIPO Global Innovation Tracker 2025",
+  },
+  {
+    category: "Exemple — NHS",
+    prompt: "Selon les données pilotes NHS 2025, la liquid biopsy permet aux patients atteints du cancer du poumon de recevoir leur résultat thérapeutique combien plus tôt qu'avec une biopsie tissulaire classique ?",
+    options: [
+      "2 jours plus tôt",
+      "16 jours plus tôt",
+      "6 semaines plus tôt",
+      "Le même jour",
+    ],
+    answer: 1,
+    explain: "16 jours plus tôt, d'après les données pilotes NHS England (mai 2025). C'est LE chiffre concret à retenir pour l'exemple liquid biopsy.",
+    source: "NHS England — liquid biopsy rollout, May 2025",
+  },
+  {
+    category: "Exemple — NHS",
+    prompt: "Combien de patients éligibles pour cancer du poumon le programme NHS liquid biopsy pourrait-il bénéficier chaque année ?",
+    options: [
+      "Environ 500",
+      "Environ 5 000",
+      "Jusqu'à 15 000",
+      "Jusqu'à 1 million",
+    ],
+    answer: 2,
+    explain: "NHS England parle de jusqu'à 15 000 patients suspectés de cancer du poumon par an, et d'environ 5 000 femmes avec cancer du sein avancé. Economies estimées : jusqu'à 11 M£ / an dans le cancer du poumon.",
+    source: "NHS England press release, 2025",
+  },
+  {
+    category: "Economie — NICE",
+    prompt: "Quel est actuellement le seuil de coût-efficacité de NICE (Royaume-Uni) pour certaines évaluations de médicaments ?",
+    options: [
+      "5 000 – 10 000 £ par QALY",
+      "25 000 – 35 000 £ par QALY",
+      "100 000 – 200 000 £ par QALY",
+      "Il n'y a pas de seuil ; chaque cas est unique.",
+    ],
+    answer: 1,
+    explain: "NICE utilise des seuils de 25 000 à 35 000 £ par QALY gagné. Mais NICE rappelle qu'il ne décide pas uniquement sur le coût : les preuves d'efficacité comptent aussi.",
+    source: "NICE — cost-effectiveness thresholds",
+  },
+  {
+    category: "Concept",
+    prompt: "Qu'est-ce que le « coût d'opportunité » en santé publique ?",
+    options: [
+      "Le coût qu'on n'a pas vu venir dans le budget initial.",
+      "L'argent dépensé sur un traitement ne peut pas être dépensé ailleurs (nurses, dépistage, santé mentale, primary care).",
+      "Le coût marginal d'une opération supplémentaire.",
+      "Le prix négocié entre le fabricant et la sécurité sociale.",
+    ],
+    answer: 1,
+    explain: "Concept central de l'oral : « A public health system cannot ask only 'Does it work?' It must also ask 'What else could we do with the same resources?' »",
+    source: "oral-avec-pres.md slide 4",
+  },
+  {
+    category: "Phrase-choc",
+    prompt: "Complète la phrase : « The danger is not personalised care. The danger is ___________. »",
+    options: [
+      "... expensive gene therapy.",
+      "... personalised access.",
+      "... artificial intelligence.",
+      "... private healthcare.",
+    ],
+    answer: 1,
+    explain: "Phrase-choc n° 1 à placer obligatoirement dans l'oral : « The danger is not personalised care. The danger is personalised access. »",
+    source: "oral-avec-pres.md slide 5",
+  },
+  {
+    category: "Framework",
+    prompt: "Que représente le framework « 5E » proposé pendant l'oral ?",
+    options: [
+      "Efficiency, Experience, Energy, Ethics, Engineering",
+      "Evidence, Economics, Equity, Ethics, Engineering",
+      "Excellence, Equality, Environment, Education, Economics",
+      "Evaluation, Expertise, Efficacy, Ethics, Engineering",
+    ],
+    answer: 1,
+    explain: "Le 5E : Evidence (ça marche ?), Economics (rapport valeur/coût ?), Equity (accès universel ?), Ethics (consentement et gouvernance ?), Engineering (système fiable et scalable ?).",
+    source: "dossier-prep-oral.md §11",
+  },
+  {
+    category: "Exemple — Generation Study",
+    prompt: "La Generation Study de Genomics England prévoit de séquencer combien de nouveau-nés ?",
+    options: [
+      "1 000",
+      "10 000",
+      "100 000",
+      "1 million",
+    ],
+    answer: 2,
+    explain: "100 000 nouveau-nés. L'étude cible plus de 200 maladies rares traitables qui apparaissent tôt dans la vie et peuvent être prises en charge par le NHS.",
+    source: "Genomics England — Generation Study",
+  },
+  {
+    category: "Exemple — DPYD",
+    prompt: "Pourquoi tester le gène DPYD avant une chimiothérapie au fluorouracile / capécitabine ?",
+    options: [
+      "Pour prédire l'efficacité de la chimio sur la tumeur.",
+      "Pour détecter un déficit en DPD qui expose à des toxicités graves voire potentiellement mortelles.",
+      "Pour choisir la bonne dose selon l'âge du patient.",
+      "Pour dépister un cancer avant qu'il n'apparaisse.",
+    ],
+    answer: 1,
+    explain: "L'EMA recommande depuis 2020 de tester le déficit DPD avant fluorouracile/capécitabine/tégafur. Un test simple qui évite des dommages graves — l'archétype de la « cheap precision ».",
+    source: "EMA recommendations 2020 · East Genomics",
+  },
+  {
+    category: "Economie — gene therapy",
+    prompt: "Quel prix a été rapporté pour Lenmeldy, thérapie génique contre la leucodystrophie métachromatique, aux États-Unis en 2024 ?",
+    options: [
+      "425 000 $",
+      "4,25 millions $",
+      "42,5 millions $",
+      "425 millions $",
+    ],
+    answer: 1,
+    explain: "4,25 millions $ — l'un des médicaments les plus chers des États-Unis (Reuters, mars 2024). À présenter comme un exemple extrême, pas comme la norme.",
+    source: "Reuters, mars 2024",
+  },
+  {
+    category: "Données & biais",
+    prompt: "Pourquoi le biais ethnique des bases génomiques est-il un problème scientifique, pas seulement éthique ?",
+    options: [
+      "Parce que ça coûte plus cher d'inclure des populations diverses.",
+      "Parce qu'un modèle entraîné sur une majorité européenne peut être moins précis pour d'autres populations : preuves et algorithmes moins fiables.",
+      "Parce que les patients non-européens refusent de participer.",
+      "Parce que les lois l'interdisent dans la plupart des pays.",
+      ],
+    answer: 1,
+    explain: "Si les données sont inégales, la médecine qu'on construit dessus est inégale. « Diversity is not only an ethical issue; it is a scientific requirement for precision medicine. »",
+    source: "dossier-prep-oral.md §10 · NHS Race & Health Observatory",
+  },
+  {
+    category: "Chiffre — All of Us",
+    prompt: "Combien de génomes qualité clinique le programme US « All of Us » a-t-il publié en 2024, et avec quelle part de communautés historiquement sous-représentées ?",
+    options: [
+      "50 000 génomes, dont 20 % de communautés sous-représentées.",
+      "100 000 génomes, dont 50 % de communautés sous-représentées.",
+      "245 388 génomes, dont 77 % de communautés sous-représentées.",
+      "500 000 génomes, dont 10 % de communautés sous-représentées.",
+    ],
+    answer: 2,
+    explain: "245 388 génomes et 77 % de communautés sous-représentées (Nature, 2024). Plus de 275 millions de variants nouveaux identifiés — exemple fort de correction active du biais.",
+    source: "Nature, 2024",
+  },
+  {
+    category: "NHS Genomic Medicine",
+    prompt: "Combien de tests génomiques le NHS Genomic Medicine Service a-t-il délivré en 2024 ?",
+    options: [
+      "Environ 8 000",
+      "Environ 80 000",
+      "Plus de 810 000",
+      "Plus de 8 millions",
+    ],
+    answer: 2,
+    explain: "Plus de 810 000 tests génomiques en 2024 selon NHS England. Le National Genomic Test Directory couvre 7 000 maladies rares et plus de 200 indications cliniques en cancer.",
+    source: "NHS England — Genomic Medicine Service achievements 2024",
+  },
+  {
+    category: "France — PFMG",
+    prompt: "Qu'est-ce que le Plan France Médecine Génomique 2025 ?",
+    options: [
+      "Un nouveau médicament ciblé développé en France.",
+      "Une taxe sur les thérapies géniques.",
+      "Un plan national pour intégrer la médecine génomique à la pratique clinique, avec accès équitable et évaluation médico-économique.",
+      "Un programme de recherche purement privé.",
+    ],
+    answer: 2,
+    explain: "Le PFMG 2025 construit une infrastructure nationale : parcours de soins, laboratoires, formations, évaluation médico-économique. Bon exemple non-anglo-saxon pour montrer qu'il n'y a pas qu'un modèle.",
+    source: "PFMG 2025",
+  },
+  {
+    category: "Définitions — vocabulaire",
+    prompt: "Qu'est-ce qu'un « companion diagnostic » ?",
+    options: [
+      "Un médecin qui accompagne le patient à l'hôpital.",
+      "Un test associé à un médicament, permettant d'identifier les patients susceptibles d'en bénéficier.",
+      "Un second avis médical.",
+      "Un logiciel grand public d'autodiagnostic.",
+    ],
+    answer: 1,
+    explain: "Un « companion diagnostic » (diagnostic compagnon) est un test de biomarqueur apparié à un médicament ciblé. Si le biomarqueur est présent, le traitement est pertinent.",
+    source: "dossier-prep-oral.md vocabulaire",
+  },
+  {
+    category: "Définitions — vocabulaire",
+    prompt: "Que veut dire QALY (quality-adjusted life year) ?",
+    options: [
+      "Le prix d'une année d'hôpital.",
+      "Une année de vie pondérée par la qualité : combine durée et qualité de vie pour comparer les bénéfices de santé.",
+      "Un indice de mortalité infantile.",
+      "Le nombre moyen de jours d'hospitalisation.",
+    ],
+    answer: 1,
+    explain: "QALY = quality-adjusted life year. 1 QALY = 1 année en parfaite santé. Permet de comparer des interventions très différentes sur une même unité. Imparfait mais rend les arbitrages visibles.",
+    source: "dossier-prep-oral.md §6.1",
+  },
+  {
+    category: "Raisonnement",
+    prompt: "Pourquoi la médecine personnalisée peut-elle parfois produire des preuves MOINS robustes, pas plus ?",
+    options: [
+      "Parce que les chercheurs sont moins bons.",
+      "Parce que découper les patients en sous-groupes fins rend les essais cliniques plus petits, donc statistiquement plus incertains.",
+      "Parce que les technologies sont trop récentes.",
+      "Parce que les industriels cachent les données.",
+    ],
+    answer: 1,
+    explain: "« Precision can reduce biological uncertainty while increasing statistical and economic uncertainty. » Sous-groupes = plus de précision biologique, mais moins de puissance statistique.",
+    source: "dossier-prep-oral.md §6.4",
+  },
+  {
+    category: "Phrase-choc",
+    prompt: "Quelle est la « formule brillante » proposée à propos de solidarité ?",
+    options: [
+      "Solidarity must always mean identical treatment.",
+      "Personalised medicine weakens solidarity by definition.",
+      "Personalised medicine should mean more precise solidarity, not less solidarity.",
+      "Solidarity is too vague for public healthcare.",
+    ],
+    answer: 2,
+    explain: "Phrase finale à mémoriser : « Personalised medicine should mean more precise solidarity, not less solidarity. » C'est l'une des cinq phrases à absolument placer pendant l'oral.",
+    source: "oral-avec-pres.md §8",
+  },
+  {
+    category: "Phrase-choc",
+    prompt: "Quelle phrase résume le mieux l'argument contre un usage rigide de la cost-effectiveness ?",
+    options: [
+      "Cost-effectiveness should be banned.",
+      "Cost-effectiveness is not anti-innovation. It is a way of selecting which innovations deserve to scale.",
+      "Innovation is always more important than cost.",
+      "Cost always wins over innovation.",
+    ],
+    answer: 1,
+    explain: "Phrase-clé, à placer dans la slide 4 : l'évaluation médico-économique n'oppose pas science et économie ; elle choisit les innovations qui méritent d'être déployées à grande échelle.",
+    source: "oral-avec-pres.md §8",
+  },
+  {
+    category: "Stratégie d'oral",
+    prompt: "Parmi les options suivantes, laquelle doit-il ABSOLUMENT éviter ?",
+    options: [
+      "Nuancer sa position si le jury lui oppose un argument.",
+      "Dire « Personalised medicine will save money ».",
+      "Citer un exemple précis comme la liquid biopsy.",
+      "Parler du rôle des ingénieurs dans le système.",
+    ],
+    answer: 1,
+    explain: "Trop simpliste et probablement faux. À remplacer par : « It can save money in some cases, but it can also increase spending. » Toujours préférer une position conditionnelle.",
+    source: "oral-avec-pres.md §12",
+  },
+  {
+    category: "Format",
+    prompt: "Combien de slides maximum pour la présentation orale de 10 minutes ?",
+    options: [
+      "3 slides maximum.",
+      "7 slides maximum.",
+      "15 slides maximum.",
+      "Il n'y a pas de limite si le contenu est bon.",
+    ],
+    answer: 1,
+    explain: "7 slides max, une idée par slide, compris en 5 secondes. Plus = course contre la montre ou lecture des slides.",
+    source: "oral-avec-pres.md §2",
+  },
+  {
+    category: "Ingénierie",
+    prompt: "Pourquoi la médecine personnalisée est-elle particulièrement pertinente pour un oral de Bachelor of Engineering ?",
+    options: [
+      "Parce que les ingénieurs inventent tous les médicaments.",
+      "Parce que c'est un problème de système : fiabilité, scalabilité, données, interopérabilité, validation.",
+      "Parce que c'est du pur lobbying.",
+      "Parce que les économistes n'y comprennent rien.",
+    ],
+    answer: 1,
+    explain: "« From an engineering perspective, the breakthrough is not only the genome test; it is the reliable system that turns data into safe clinical action. » C'est LE angle qui démarque pour un oral d'ingénieur.",
+    source: "dossier-prep-oral.md §8.4",
+  },
+  {
+    category: "Patients",
+    prompt: "Quelle est la force, et la limite, du point de vue du patient dans le débat sur la médecine personnalisée ?",
+    options: [
+      "Force : il comprend la biologie. Limite : il est trop émotionnel.",
+      "Force : il rappelle qu'il y a des vies derrière les budgets. Limite : il ne voit pas les patients invisibles qui perdent des ressources.",
+      "Force : il a toujours raison. Limite : aucune.",
+      "Aucune force ; il n'a pas de légitimité.",
+    ],
+    answer: 1,
+    explain: "« The patient perspective prevents health economics from becoming too abstract. » Mais un système public doit aussi voir les patients invisibles bénéficiant de soins moins spectaculaires.",
+    source: "dossier-prep-oral.md §8.1",
+  },
+  {
+    category: "Question jury",
+    prompt: "Si le jury demande « Would you refuse a treatment to a patient because it is too expensive? », quelle est la meilleure réponse ?",
+    options: [
+      "Oui, systématiquement, le coût prime.",
+      "Non, jamais, le coût est secondaire.",
+      "Ce n'est pas une décision purement économique, mais ignorer le coût n'est pas neutre : il faut des critères transparents (bénéfice clinique, sévérité, alternatives, preuves, coût-efficacité, impact budgétaire, équité).",
+      "Ce n'est pas à un étudiant de répondre à ce genre de question.",
+    ],
+    answer: 2,
+    explain: "C'est la question la plus difficile. Il faut reconnaître la tension : pas de décision purement économique, mais pas non plus ignorer le coût. Proposer un cadre multi-critères transparent.",
+    source: "oral-avec-pres.md Q3",
+  },
+  {
+    category: "Structure",
+    prompt: "Quel est le fil conducteur recommandé pour l'oral ?",
+    options: [
+      "From hype → to science → to product.",
+      "From promise → to problem → to governance.",
+      "From research → to clinic → to market.",
+      "From past → to present → to future.",
+    ],
+    answer: 1,
+    explain: "« From promise → to problem → to governance. » C'est ce qui donne au discours une progression logique : on reconnaît l'intérêt, on nomme les tensions, on propose un cadre.",
+    source: "oral-avec-pres.md §2",
+  },
+  {
+    category: "Sources",
+    prompt: "Parmi ces sources, laquelle N'EST PAS recommandée par le dossier du jury ?",
+    options: [
+      "The Economist, Financial Times, BBC News, Reuters",
+      "OECD, WHO, IEA, World Bank, IMF",
+      "The Conversation, MIT Technology Review, IEEE Spectrum, Our World in Data",
+      "Blogs Instagram grand public sans références académiques",
+    ],
+    answer: 3,
+    explain: "Le dossier recommande des médias spécialisés, des think tanks et des plateformes académiques vulgarisées. Les blogs sans références ne sont pas mentionnés — et à éviter.",
+    source: "Pre-Interview Reflective Dossier, p. 5",
+  },
+  {
+    category: "Question jury",
+    prompt: "Sur « Should every newborn have their genome sequenced? », quelle est la réponse équilibrée à proposer ?",
+    options: [
+      "Oui, systématiquement, pour tout le monde.",
+      "Non, jamais, c'est trop cher et intrusif.",
+      "Cautious: only when conditions are actionable, governance is strong, and consent/privacy/data storage are properly handled — cf. Generation Study.",
+      "Peu importe, les parents décident seuls.",
+    ],
+    answer: 2,
+    explain: "Position conditionnelle : soutien si les conditions sont actionables ET la gouvernance solide. Exemple concret : la Generation Study de Genomics England (100 000 nouveau-nés, 200 maladies traitables).",
+    source: "oral-avec-pres.md Q2",
+  },
+  {
+    category: "Ouverture",
+    prompt: "Quelle est la formule la plus efficace pour ouvrir l'oral en anglais ?",
+    options: [
+      "“My topic is a difficult one. I will try to do my best.”",
+      "“Hi everyone, let me talk about medicine today.”",
+      "“Personalised medicine is often presented as the future of healthcare… But there is a paradox.”",
+      "“I chose this topic randomly.”",
+    ],
+    answer: 2,
+    explain: "Ouverture accroche + paradoxe : science qui avance vite, mais traitement qui reste cher. Cela pose immédiatement la tension centrale.",
+    source: "oral-avec-pres.md slide 1",
+  },
+];
+
+/* ---------- 2. FLASHCARDS ---------- */
+
+window.FLASHCARDS = [
+  {
+    front: "The 5 must-place phrases (#1)",
+    back: "“The danger is not personalised care. The danger is personalised access.”",
+    example: "Slide équité. À répéter lentement, avec un silence après.",
+  },
+  {
+    front: "The 5 must-place phrases (#2)",
+    back: "“A public healthcare system cannot ask only ‘Does it work?’ It must also ask ‘What else could we do with the same resources?’”",
+    example: "Slide coût / opportunity cost. C'est la phrase qui montre que tu comprends l'économie publique.",
+  },
+  {
+    front: "The 5 must-place phrases (#3)",
+    back: "“Cost-effectiveness is not anti-innovation. It is a way of selecting which innovations deserve to scale.”",
+    example: "Pour couper l'idée reçue que l'économiste est contre la science.",
+  },
+  {
+    front: "The 5 must-place phrases (#4)",
+    back: "“Equal access does not mean identical treatment.”",
+    example: "Anti-réductionnisme : on peut être universel ET précis.",
+  },
+  {
+    front: "The 5 must-place phrases (#5)",
+    back: "“Personalised medicine should mean more precise solidarity, not less solidarity.”",
+    example: "Phrase finale de la conclusion. Pause. Fin.",
+  },
+  {
+    front: "Hook d'ouverture",
+    back: "Genome sequencing is becoming cheaper — but personalised interventions often remain extremely expensive. So the issue is not only whether the science works. It is who gets access, who pays, and who decides.",
+    example: "Slide 1. Dire d'un seul souffle.",
+  },
+  {
+    front: "Définition qui évite l'erreur classique",
+    back: "Not one unique treatment for every individual. More often, stratified medicine: identifying subgroups of patients who are more likely to benefit — or suffer side effects.",
+    example: "Slide 2. Pour couper l'image « médicament sur-mesure ».",
+  },
+  {
+    front: "Exemple liquid biopsy — phrase clé",
+    back: "In lung cancer pilot data, NHS liquid biopsy delivered treatment-ready genomic results about 16 days earlier than standard tissue biopsy.",
+    example: "Chiffre concret à retenir : 16 jours. Source : NHS England, 2025.",
+  },
+  {
+    front: "Le paradoxe économique",
+    back: "The cost of information is falling, but the cost of intervention is often rising.",
+    example: "Phrase synthèse du déséquilibre : séquencer = moins cher, soigner = parfois plus cher.",
+  },
+  {
+    front: "Le risque de « boutique medicine »",
+    back: "The risk is that healthcare becomes increasingly precise for the rich and increasingly basic for everyone else.",
+    example: "À placer dans la slide 5 (équité).",
+  },
+  {
+    front: "Data bias as a scientific problem",
+    back: "If the datasets are unequal, the medicine built on them may also be unequal. Diversity is not only ethical; it is a scientific requirement for precision.",
+    example: "Phrase pour montrer qu'on lie éthique et rigueur scientifique.",
+  },
+  {
+    front: "Engineering framing",
+    back: "The breakthrough is not only the genome test. It is the reliable system that turns biological data into safe clinical action.",
+    example: "À placer dans la slide 6 (5E) ou en réponse à « What is the role of engineers? »",
+  },
+  {
+    front: "Trust as infrastructure",
+    back: "Without trust in data governance, personalised medicine will not scale socially, even if it scales technically.",
+    example: "Pour répondre à une question sur données et vie privée.",
+  },
+  {
+    front: "Synthèse supérieure",
+    back: "The debate is not 'personalised medicine: yes or no?'. It is 'which personalisation, for whom, at what cost, with what evidence, and under what governance?'",
+    example: "À placer en transition vers le framework 5E.",
+  },
+  {
+    front: "Angle créatif — 3 niveaux de précision",
+    back: "Cheap precision (e.g. DPYD test before chemo): huge value. Expensive precision (e.g. gene therapy): harder case-by-case. System precision (data used to redesign care pathways): often the most transformative.",
+    example: "Angle rare et impressionnant pour le jury.",
+  },
+  {
+    front: "Scalability",
+    back: "In healthcare, an innovation that cannot scale fairly is not yet a system-level breakthrough.",
+    example: "Phrase d'ingénieur. Bonne pour un oral Bachelor of Engineering.",
+  },
+  {
+    front: "Opportunity cost — short version",
+    back: "Every euro spent here is not spent elsewhere.",
+    example: "Phrase courte à lâcher quand le jury pousse sur la soutenabilité.",
+  },
+  {
+    front: "Role of engineers — the system view",
+    back: "Sample collection, sequencing pipelines, bioinformatics, secure data storage, interoperable records, validated algorithms, scalable labs, failure-mode analysis.",
+    example: "Liste à connaître si le jury demande « What is the role of engineers in this topic? »",
+  },
+  {
+    front: "Vocab — pharmacogenomics",
+    back: "The study of how genes affect a person's response to drugs. Used to predict efficacy, avoid adverse reactions, optimise doses.",
+    example: "Exemple-type : DPYD avant fluorouracile.",
+  },
+  {
+    front: "Vocab — liquid biopsy",
+    back: "Blood test that detects circulating tumour DNA (ctDNA) to identify mutations guiding targeted cancer therapy.",
+    example: "Exemple NHS lung & breast cancer rollout, May 2025.",
+  },
+  {
+    front: "Vocab — opportunity cost",
+    back: "What you give up when you allocate a finite resource to one option rather than another.",
+    example: "Cœur du raisonnement en santé publique.",
+  },
+  {
+    front: "Vocab — clinical utility",
+    back: "Whether a test or intervention actually changes clinical decisions and improves outcomes. Not the same as analytical or clinical validity.",
+    example: "Si pas de clinical utility → info sans valeur.",
+  },
+  {
+    front: "Vocab — budget impact",
+    back: "Total effect on the healthcare budget — even a cost-effective intervention can be unaffordable if it reaches a large population.",
+    example: "À utiliser pour nuancer QALY/cost-effectiveness.",
+  },
+  {
+    front: "Vocab — overdiagnosis",
+    back: "Diagnosing a condition that would never have caused harm — creating unnecessary anxiety, tests, treatments.",
+    example: "Risque clé du dépistage génomique massif.",
+  },
+  {
+    front: "Vocab — outcome-based payment",
+    back: "Payment for a drug or therapy tied to whether it actually delivers the promised clinical result. Useful for very expensive one-off gene therapies.",
+    example: "À citer quand on parle du défi de payer les thérapies géniques.",
+  },
+  {
+    front: "Framework — 5E",
+    back: "Evidence · Economics · Equity · Ethics · Engineering. Five questions to ask before funding a personalised intervention.",
+    example: "Slide 6. Le framework qui structure toute la conclusion.",
+  },
+  {
+    front: "Source — NHS England",
+    back: "Genomic Medicine Service achievements 2024: 810 000+ tests delivered; National Genomic Test Directory covers 7 000 rare diseases and 200+ cancer indications.",
+    example: "Source crédible pour montrer que c'est opérationnel, pas théorique.",
+  },
+  {
+    front: "Source — NICE",
+    back: "UK's Health Technology Assessment body. Uses £25 000 – £35 000 per QALY as reference threshold for certain drug appraisals (updated).",
+    example: "À citer sur cost-effectiveness et QALY.",
+  },
+  {
+    front: "Source — Genomics England",
+    back: "Generation Study: sequencing 100 000 newborns to evaluate earlier detection of 200+ treatable rare diseases. Raises consent, data, and ethics questions.",
+    example: "Exemple pour newborn sequencing.",
+  },
+  {
+    front: "Source — WIPO / Global Innovation Index",
+    back: "Cost of sequencing a human genome: ~100 million USD (2001) → ~500 USD (2023). Does not cover equipment, maintenance, interpretation.",
+    example: "Le chiffre à poser dans le hook d'ouverture.",
+  },
+];
+
+/* ---------- 3. JURY Q&A ---------- */
+
+window.JURY_QUESTIONS = [
+  {
+    category: "Économie",
+    question: "Do you think personalised medicine will save money?",
+    keyphrase: "It can save money in some cases, but it can also increase spending.",
+    model: [
+      "Not necessarily. Some forms may save money, especially when a cheap test prevents an ineffective treatment or a serious adverse reaction — pharmacogenomics like DPYD testing is a good example.",
+      "Liquid biopsy may also reduce unnecessary procedures and speed up treatment decisions, with NHS pilot data showing up to 11 million pounds in annual savings.",
+      "But other forms — especially expensive targeted therapies or gene therapies priced at several million dollars — may increase total spending. So I would not say personalised medicine is automatically cost-saving. I would say it can be value-creating if used selectively.",
+    ],
+  },
+  {
+    category: "Éthique",
+    question: "Should every newborn have their genome sequenced?",
+    keyphrase: "I would support it only when the conditions are actionable and the governance is strong.",
+    model: [
+      "I would be cautious. Newborn sequencing can be valuable if it detects serious conditions that appear early and can be treated.",
+      "For example, the Generation Study in England is sequencing 100 000 newborns to evaluate whether this can improve early diagnosis of rare treatable conditions — more than 200 such conditions are targeted.",
+      "But sequencing everyone also raises questions about consent, anxiety, uncertain results, data storage and lifelong privacy. So I would support it only when the conditions are actionable and the governance is strong.",
+    ],
+  },
+  {
+    category: "Éthique / Économie",
+    question: "Would you refuse a treatment to a patient because it is too expensive?",
+    keyphrase: "I would use transparent criteria — not a purely economic decision.",
+    model: [
+      "That is the hardest question. I would not want a purely economic decision, because the patient's need and the severity of the disease matter.",
+      "But in a public system, ignoring cost is not neutral. It means other patients may lose resources. So I would use transparent criteria: clinical benefit, severity, alternatives, evidence quality, cost-effectiveness, budget impact and equity.",
+      "The key is that the decision must be explicit and defensible — not hidden behind silence.",
+    ],
+  },
+  {
+    category: "Méthodologie",
+    question: "Is QALY a fair way to decide?",
+    keyphrase: "Useful but incomplete.",
+    model: [
+      "It is useful but incomplete. QALY gives a common language to compare health gains, which makes decisions more transparent.",
+      "But it may undervalue certain cases — for example rare diseases, severe disability or treatments for children.",
+      "So I would use QALY as one criterion, not the only criterion. Rationing exists whether we name it or not; at least QALY makes it visible.",
+    ],
+  },
+  {
+    category: "Valeurs",
+    question: "Does personalised medicine undermine solidarity?",
+    keyphrase: "Equal access does not mean identical treatment.",
+    model: [
+      "It can, but it does not have to. If personalisation becomes a private premium service, then yes, it weakens solidarity.",
+      "But if it is embedded in universal healthcare, it can actually support solidarity by giving patients the care that is most appropriate for them.",
+      "Equal access does not mean identical treatment. Personalised medicine should mean more precise solidarity, not less solidarity.",
+    ],
+  },
+  {
+    category: "Ingénierie",
+    question: "What is the role of engineers in this topic?",
+    keyphrase: "Personalised medicine is a system problem.",
+    model: [
+      "Engineers are central because personalised medicine is a system problem. It requires reliable sequencing pipelines, secure data storage, interoperable medical records, scalable lab processes, algorithmic validation and failure-mode analysis.",
+      "The question is not just whether we can sequence DNA. The question is whether we can turn biological data into safe clinical decisions at scale, reliably and fairly.",
+      "A genome test is only useful if the sample is collected properly, the sequencing is reliable, the data are interpreted correctly, the clinician understands the result, the treatment is available, and the patient can access it regardless of income or location.",
+    ],
+  },
+  {
+    category: "Priorités",
+    question: "What would you fund first?",
+    keyphrase: "High-value, high-actionability cases.",
+    model: [
+      "I would prioritise high-value, high-actionability cases.",
+      "First, pharmacogenomic tests that prevent serious adverse reactions — DPYD testing before fluoropyrimidine chemotherapy is a good example.",
+      "Second, cancer biomarkers that directly guide treatment, such as liquid biopsy for lung or breast cancer.",
+      "Third, rare disease diagnostics where sequencing can end a long diagnostic process and lead to treatment.",
+      "I would be more cautious with broad screening when the results are uncertain or not clinically actionable.",
+    ],
+  },
+  {
+    category: "Ingénierie — défis",
+    question: "What is the biggest technical challenge?",
+    keyphrase: "Turning complex biological data into reliable clinical decisions.",
+    model: [
+      "The biggest technical challenge is turning complex biological data into reliable clinical decisions. That sounds simple but it requires a lot of infrastructure.",
+      "Validated tests. Interoperable data systems. Cybersecurity. Explainable algorithms. Quality control. Trained professionals who can interpret the results correctly.",
+      "From an engineering perspective, the breakthrough is not only the genome test. It is the reliable system that turns biological data into safe clinical action.",
+    ],
+  },
+  {
+    category: "Éthique — données",
+    question: "What is the biggest ethical challenge?",
+    keyphrase: "Trust.",
+    model: [
+      "The biggest ethical challenge is trust. Patients must trust that their genomic data will not be misused, that algorithms are not biased, and that access will be based on need rather than wealth.",
+      "Genomic data are exceptionally sensitive — they concern the patient, but also their family.",
+      "Without trust in data governance, personalised medicine will not scale socially, even if it scales technically.",
+    ],
+  },
+  {
+    category: "Objection",
+    question: "Cost-effectiveness could block life-saving innovation. How do you respond?",
+    keyphrase: "Yes, if applied too rigidly — that is why cost-effectiveness should not be the only criterion.",
+    model: [
+      "Yes, that is possible if cost-effectiveness is applied too rigidly. That is why I would not use it alone.",
+      "For very severe or rare diseases, society may reasonably accept a higher cost per QALY than for common conditions.",
+      "But the decision should still be explicit, because resources are finite. Cost-effectiveness is not anti-innovation. It is a way of selecting which innovations deserve to scale.",
+    ],
+  },
+  {
+    category: "Public/privé",
+    question: "Could private companies drive innovation better than public systems?",
+    keyphrase: "I would separate innovation from access.",
+    model: [
+      "Private companies are essential for innovation, especially for diagnostics, drugs and platforms.",
+      "But access should not depend only on market power or ability to pay. Public systems are needed to evaluate value, negotiate prices, protect data and ensure equal access.",
+      "So I would separate innovation from access: the private sector may help create the technology, but public governance is needed to make it fair.",
+    ],
+  },
+  {
+    category: "Scepticisme",
+    question: "Is personalised medicine overhyped?",
+    keyphrase: "Some of it. The real question is clinical utility.",
+    model: [
+      "Some of it is overhyped. The phrase can be used as a marketing label, especially in consumer genetics and direct-to-consumer testing.",
+      "The real question is clinical utility: does the test or algorithm actually change treatment and improve outcomes?",
+      "If not, it is information without value. The best personalised medicine is often not glamorous — it simply prevents avoidable harm.",
+    ],
+  },
+];
+
+/* ---------- 4. REHEARSAL — slides + timing cibles ---------- */
+
+window.REHEARSE_SLIDES = [
+  {
+    num: 1,
+    title: "Hook — the paradox",
+    heading: "Personalised Medicine — Precision without inequality?",
+    subtitle: "Open with the paradox, set the tension.",
+    bullets: [
+      "Genome sequencing is becoming cheaper.",
+      "Personalised treatments often remain extremely expensive.",
+      "So who gets access, who pays, and who decides?",
+    ],
+    keyphrase: "The issue is not only whether the science works — it is whether public healthcare systems can make this innovation fair, affordable and universal.",
+    notes: "60–90 seconds. Start with the attractive idea (future of healthcare), pivot to the paradox. Chiffre optionnel : séquençage ~100 M $ en 2001 → 500 $ en 2023 (WIPO).",
+    targetSec: 60,
+  },
+  {
+    num: 2,
+    title: "Definition — stratified, not bespoke",
+    heading: "What does “personalised” really mean?",
+    subtitle: "Not one treatment per person — stratified medicine.",
+    bullets: [
+      "Identify subgroups who benefit most.",
+      "Identify subgroups at risk of side effects.",
+      "Tools: genomics, biomarkers, pharmacogenomics, liquid biopsy, algorithmic decision-support.",
+    ],
+    keyphrase: "Personalisation is not magic. It is decision-making with better biological information.",
+    notes: "60 seconds. Corriger l'erreur classique. Mention FDA pharmacogenomic biomarkers table si le jury creuse.",
+    targetSec: 60,
+  },
+  {
+    num: 3,
+    title: "Scientific breakthrough — NHS liquid biopsy",
+    heading: "Why it is a breakthrough",
+    subtitle: "Reduce the mismatch between treatment and patient.",
+    bullets: [
+      "Avoid ineffective treatments.",
+      "Reduce side effects.",
+      "Diagnose rare diseases earlier.",
+      "Guide targeted cancer therapy.",
+      "Example: NHS liquid biopsy — 16 days faster in lung cancer pilot.",
+    ],
+    keyphrase: "A treatment that is effective for an average patient may be ineffective for a specific patient. Precision tries to reduce that mismatch.",
+    notes: "90 seconds. Le plus long car c'est l'argument POUR. Chiffre clé : 16 jours plus tôt. Jusqu'à 15 000 patients lung cancer / an, 11 M£ économies estimées.",
+    targetSec: 90,
+  },
+  {
+    num: 4,
+    title: "Economic challenge — opportunity cost",
+    heading: "The economic problem: value ≠ affordability",
+    subtitle: "A public system asks five questions.",
+    bullets: [
+      "Does it work? For whom? Compared with what? At what cost?",
+      "Crucially: what else could we fund instead?",
+      "UK: NICE threshold £25 000 – £35 000 per QALY.",
+    ],
+    keyphrase: "Cost-effectiveness is not anti-innovation. It is a way of selecting which innovations deserve to scale.",
+    notes: "90 seconds. Expliquer opportunity cost. Nommer NICE et QALY. Terminer avec la phrase-choc.",
+    targetSec: 90,
+  },
+  {
+    num: 5,
+    title: "Equity — unequal access is the real risk",
+    heading: "Personalised care, unequal access",
+    subtitle: "The real danger is not the science — it is the distribution.",
+    bullets: [
+      "Depends on: data, labs, clinicians, digital infra, reimbursement.",
+      "Unequal infra → unequal access.",
+      "Biased datasets → biased predictions.",
+    ],
+    keyphrase: "The danger is not personalised care. The danger is personalised access.",
+    notes: "90 seconds. Pause après la phrase-choc. All of Us = exemple de correction du biais (245k génomes, 77 % sous-représentés).",
+    targetSec: 90,
+  },
+  {
+    num: 6,
+    title: "Framework — the 5E test",
+    heading: "My framework: the 5E test",
+    subtitle: "Five questions before funding any personalised intervention.",
+    bullets: [
+      "Evidence — does it improve outcomes?",
+      "Economics — is it worth the cost?",
+      "Equity — can all eligible patients access it?",
+      "Ethics — consent, privacy, data governance OK?",
+      "Engineering — can we deliver reliably at scale?",
+    ],
+    keyphrase: "Personalised medicine is not a medical technology. It is a whole system.",
+    notes: "90 seconds. Le moment clé pour un oral de Bachelor of Engineering. Systems thinking. Ne pas léser l'Engineering (dernier E).",
+    targetSec: 90,
+  },
+  {
+    num: 7,
+    title: "Conclusion — precision strengthens solidarity",
+    heading: "Precision should strengthen solidarity",
+    subtitle: "Not a luxury market. A public infrastructure.",
+    bullets: [
+      "Precise in treatment.",
+      "Rigorous in evaluation.",
+      "Universal in access.",
+      "Transparent in governance.",
+    ],
+    keyphrase: "Personalised medicine should mean more precise solidarity, not less solidarity.",
+    notes: "60 seconds. Ralentir. Laisser la phrase finale tomber. Ne pas ajouter « Thank you for listening » avant un silence.",
+    targetSec: 60,
+  },
+];
